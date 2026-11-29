@@ -1,0 +1,277 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <model name="planetary_rover">
+
+    <static>false</static>
+
+    <!-- Main rover chassis -->
+    <link name="chassis">
+
+      <!-- Position of chassis -->
+      <pose>0 0 0.35 0 0 0</pose>
+
+      <!-- Physical properties -->
+      <inertial>
+        <mass>8.0</mass>
+        <inertia>
+          <ixx>0.18827</ixx>
+          <iyy>0.44827</iyy>
+          <izz>0.59333</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <!-- Visible chassis -->
+      <visual name="chassis_visual">
+        <geometry>
+          <box>
+            <size>0.8 0.5 0.18</size>
+          </box>
+        </geometry>
+
+        <material>
+          <ambient>0.8 0.3 0.1 1</ambient>
+          <diffuse>0.8 0.3 0.1 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- Physical collision body -->
+      <collision name="chassis_collision">
+        <geometry>
+          <box>
+            <size>0.8 0.5 0.18</size>
+          </box>
+        </geometry>
+      </collision>
+	
+      <!-- 360-degree GPU LiDAR sensor -->
+      <sensor name="rover_lidar" type="gpu_lidar">
+        <pose>0 0 0.11 0 0 0</pose>
+        <topic>/rover/lidar/scan</topic>
+        <update_rate>10</update_rate>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>720</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159</min_angle>
+              <max_angle>3.14159</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.1</min>
+            <max>10.0</max>
+            <resolution>0.01</resolution>
+          </range>
+        </lidar>
+        <always_on>true</always_on>
+        <visualize>true</visualize>
+      </sensor>
+
+    </link>
+     
+    <!-- Front-left wheel -->
+    <link name="front_left_wheel">
+
+      <pose>0.25 0.30 0.15 0 0 0</pose>
+
+      <inertial>
+        <mass>1.0</mass>
+        <inertia>
+          <ixx>0.00616</ixx>
+          <iyy>0.01125</iyy>
+          <izz>0.00616</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <visual name="wheel_visual">
+        <geometry>
+          <cylinder>
+            <radius>0.15</radius>
+            <length>0.08</length>
+          </cylinder>
+        </geometry>
+        <pose>0 0 0 1.5708 0 0</pose>
+        <material>
+          <ambient>0.12 0.12 0.12 1</ambient>
+          <diffuse>0.12 0.12 0.12 1</diffuse>
+        </material>
+      </visual>
+
+      <collision name="wheel_collision">
+        <geometry>
+          <cylinder>
+            <radius>0.15</radius>
+            <length>0.08</length>
+          </cylinder>
+        </geometry>
+        <pose>0 0 0 1.5708 0 0</pose>
+      </collision>
+
+    </link>
+
+    <!-- Wheel revolute joint -->
+    <joint name="front_left_joint" type="revolute">
+      <parent>chassis</parent>
+      <child>front_left_wheel</child>
+
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1000000</lower>
+          <upper>1000000</upper>
+          <effort>20</effort>
+          <velocity>20</velocity>
+        </limit>
+      </axis>
+    </joint>
+	
+    <!-- Front-right wheel -->
+    <link name="front_right_wheel">
+      <pose>0.25 -0.30 0.15 0 0 0</pose>
+      <inertial>
+        <mass>1.0</mass>
+        <inertia>
+          <ixx>0.00616</ixx>
+          <iyy>0.01125</iyy>
+          <izz>0.00616</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="wheel_visual">
+        <geometry>
+          <cylinder><radius>0.15</radius><length>0.08</length></cylinder>
+        </geometry>
+        <pose>0 0 0 1.5708 0 0</pose>
+        <material>
+          <ambient>0.12 0.12 0.12 1</ambient>
+          <diffuse>0.12 0.12 0.12 1</diffuse>
+        </material>
+      </visual>
+      <collision name="wheel_collision">
+        <geometry>
+          <cylinder><radius>0.15</radius><length>0.08</length></cylinder>
+        </geometry>
+        <pose>0 0 0 1.5708 0 0</pose>
+      </collision>
+    </link>
+
+    <joint name="front_right_joint" type="revolute">
+      <parent>chassis</parent>
+      <child>front_right_wheel</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1000000</lower><upper>1000000</upper>
+          <effort>20</effort><velocity>20</velocity>
+        </limit>
+      </axis>
+    </joint>
+
+    <!-- Rear-left wheel -->
+    <link name="rear_left_wheel">
+      <pose>-0.25 0.30 0.15 0 0 0</pose>
+      <inertial>
+        <mass>1.0</mass>
+        <inertia>
+          <ixx>0.00616</ixx>
+          <iyy>0.01125</iyy>
+          <izz>0.00616</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="wheel_visual">
+        <geometry>
+          <cylinder><radius>0.15</radius><length>0.08</length></cylinder>
+        </geometry>
+        <pose>0 0 0 1.5708 0 0</pose>
+        <material>
+          <ambient>0.12 0.12 0.12 1</ambient>
+          <diffuse>0.12 0.12 0.12 1</diffuse>
+        </material>
+      </visual>
+      <collision name="wheel_collision">
+        <geometry>
+          <cylinder><radius>0.15</radius><length>0.08</length></cylinder>
+        </geometry>
+        <pose>0 0 0 1.5708 0 0</pose>
+      </collision>
+    </link>
+
+    <joint name="rear_left_joint" type="revolute">
+      <parent>chassis</parent>
+      <child>rear_left_wheel</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1000000</lower><upper>1000000</upper>
+          <effort>20</effort><velocity>20</velocity>
+        </limit>
+      </axis>
+    </joint>
+
+    <!-- Rear-right wheel -->
+    <link name="rear_right_wheel">
+      <pose>-0.25 -0.30 0.15 0 0 0</pose>
+      <inertial>
+        <mass>1.0</mass>
+        <inertia>
+          <ixx>0.00616</ixx>
+          <iyy>0.01125</iyy>
+          <izz>0.00616</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="wheel_visual">
+        <geometry>
+          <cylinder><radius>0.15</radius><length>0.08</length></cylinder>
+        </geometry>
+        <pose>0 0 0 1.5708 0 0</pose>
+        <material>
+          <ambient>0.12 0.12 0.12 1</ambient>
+          <diffuse>0.12 0.12 0.12 1</diffuse>
+        </material>
+      </visual>
+      <collision name="wheel_collision">
+        <geometry>
+          <cylinder><radius>0.15</radius><length>0.08</length></cylinder>
+        </geometry>
+        <pose>0 0 0 1.5708 0 0</pose>
+      </collision>
+    </link>
+
+    <joint name="rear_right_joint" type="revolute">
+      <parent>chassis</parent>
+      <child>rear_right_wheel</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1000000</lower><upper>1000000</upper>
+          <effort>20</effort><velocity>20</velocity>
+        </limit>
+      </axis>
+    </joint>
+	     <!-- Four-wheel Differential Drive Controller -->
+<plugin filename="gz-sim-diff-drive-system"
+        name="gz::sim::systems::DiffDrive">
+    <left_joint>front_left_joint</left_joint>
+    <left_joint>rear_left_joint</left_joint>
+    <right_joint>front_right_joint</right_joint>
+    <right_joint>rear_right_joint</right_joint>
+    <wheel_separation>0.60</wheel_separation>
+    <wheel_radius>0.15</wheel_radius>
+    <topic>/model/planetary_rover/cmd_vel</topic>
+    <odom_publish_frequency>30</odom_publish_frequency>
+</plugin>
+
+<plugin filename="gz-sim-joint-state-publisher-system"
+        name="gz::sim::systems::JointStatePublisher">
+     </plugin>
+  </model>
+</sdf>
+  
